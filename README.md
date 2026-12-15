@@ -2,6 +2,8 @@
 
 GitOps-driven homelab infrastructure. Docker Compose stacks deployed via [Portainer](https://portainer.io/) with automated dependency updates through [Renovate](https://github.com/renovatebot/renovate).
 
+See the [Mac mini SMB runbook](hosts/mac-mini/smb/README.md) to diagnose or restore the linux-mini-srv-data mount.
+
 ## Architecture
 
 Each service lives in its own directory under `services/` with a `compose.yaml`. Portainer watches this repo and auto-deploys on merge to `main`.

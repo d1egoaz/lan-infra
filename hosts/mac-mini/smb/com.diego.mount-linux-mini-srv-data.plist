@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.diego.mount-linux-mini-srv-data</string>
+	<key>LimitLoadToSessionType</key>
+	<string>Aqua</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>mounted() {
+  /sbin/mount | /usr/bin/grep -Fq "//diego@linux-mini/linux-mini-srv-data on /Volumes/linux-mini-srv-data (smbfs"
+}
+mounted &amp;&amp; exit 0
+for i in 1 2 3; do
+  if /usr/bin/nc -z -G 3 linux-mini 445 &gt;/dev/null 2&gt;&amp;1; then
+    /Users/diegoalvarez/.local/bin/mount-linux-mini-srv-data
+    mounted &amp;&amp; exit 0
+  fi
+  if [ "$i" != 3 ]; then /bin/sleep 5; fi
+done
+echo "linux-mini-srv-data unavailable after 3 attempts" &gt;&amp;2
+exit 1</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/diegoalvarez/Library/Logs/com.diego.mount-linux-mini-srv-data.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/diegoalvarez/Library/Logs/com.diego.mount-linux-mini-srv-data.log</string>
+	<key>StartInterval</key>
+	<integer>300</integer>
+</dict>
+</plist>
